@@ -26,6 +26,9 @@ public class ServerStatusMixin implements ExtendedServerStatus {
     @Shadow
     @Final
     private Component description;
+    @Shadow
+    @Final
+    private Optional<String> contact;
     @Unique
     private Optional<BetterStatus> bcc$betterStatus = Optional.empty();
 
@@ -40,9 +43,10 @@ public class ServerStatusMixin implements ExtendedServerStatus {
                 ServerStatus.Version.CODEC.lenientOptionalFieldOf("version").forGetter(ServerStatus::version),
                 ServerStatus.Favicon.CODEC.lenientOptionalFieldOf("favicon").forGetter(ServerStatus::favicon),
                 Codec.BOOL.lenientOptionalFieldOf("enforcesSecureChat", false).forGetter(ServerStatus::enforcesSecureChat),
+                Codec.STRING.lenientOptionalFieldOf("contact").forGetter(ServerStatus::contact),
                 BetterStatus.CODEC.lenientOptionalFieldOf("betterStatus").forGetter(status -> ((ExtendedServerStatus) (Object) status).getBetterData())
-        ).apply(instance, (description, players, version, favicon, enforcesSecureChat, betterStatus) -> {
-            ServerStatus status = new ServerStatus(description, players, version, favicon, enforcesSecureChat);
+        ).apply(instance, (description, players, version, favicon, enforcesSecureChat, contact, betterStatus) -> {
+            ServerStatus status = new ServerStatus(description, players, version, favicon, enforcesSecureChat, contact);
             ((ExtendedServerStatus) (Object) status).setBetterData(betterStatus.orElse(null));
             return status;
         }));

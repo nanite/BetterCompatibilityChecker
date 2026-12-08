@@ -26,7 +26,7 @@ public abstract class OnlineServerEntryMixin extends ServerSelectionList.Entry {
     private JoinMultiplayerScreen screen;
 
     @Inject(method = "extractContent", at = @At("TAIL"))
-    private void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a, CallbackInfo ci) {
+    private void renderContent(final GuiGraphicsExtractor graphics, final boolean hovered, CallbackInfo ci) {
 //        int m = mouseX - x;
 //        int n = mouseY - y;
         ServerDataExtension data = ((ServerDataExtension) serverData);
@@ -36,6 +36,6 @@ public abstract class OnlineServerEntryMixin extends ServerSelectionList.Entry {
             return;
         }
 
-        CompatabilityRender.render(this.screen, betterData, graphics, this.getContentX(), this.getContentY(), this.getContentWidth(), mouseX, mouseY);
+        CompatabilityRender.render(this.screen, betterData, graphics, this.getContentX(), this.getContentY(), this.getContentWidth(), graphics.mouseX(), graphics.mouseY());
     }
 }

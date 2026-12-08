@@ -5,8 +5,8 @@ import dev.wuffs.bcc.data.BetterStatus;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -35,7 +35,7 @@ public class CompatabilityRender {
         String tooltip = Component.translatable(langKey, (serverStatus.name() + " " + serverStatus.version()), (localStatus.name() + " " + localStatus.version())).getString();
         tooltip = tooltip + "\n \n" + ChatFormatting.DARK_GRAY + "Better Compatibility Checker";
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ICON_SHEET, x + width - 18, y + 10,0, idx, 16, 16, 16, 32);
+        guiGraphics.blit(GuiPipeline.TEXTURED, ICON_SHEET, x + width - 18, y + 10,0, idx, 16, 16, 16, 32);
 
         if (mouseX - x > width - 15 && mouseX - x < width && mouseY - y > 10 && mouseY - y < 26) {
             guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font.split(Component.literal(tooltip), 370), mouseX, mouseY);
