@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [26.4.0.0]
+
+Port to 26.4
+
 ## [26.3.0.1]
 
 Port to 26.3
